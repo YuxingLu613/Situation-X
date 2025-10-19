@@ -1,0 +1,65 @@
+[
+    {
+        "title": "The Locked Room",
+        "category": "classic",
+        "difficulty": "medium",
+        "surface_story": "A man is found dead in a completely locked room with no windows. The only thing in the room besides the body is a puddle of water on the floor.",
+        "full_story": "The man committed suicide by hanging himself. He stood on a large block of ice to reach the noose. After he died, the ice melted, leaving only the puddle of water.",
+        "key_facts": [
+            "The man committed suicide",
+            "He used ice as a platform",
+            "The ice melted into water",
+            "He hanged himself"
+        ]
+    },
+    {
+        "title": "The Cabin in the Woods",
+        "category": "mystery",
+        "difficulty": "hard",
+        "surface_story": "A man is found dead in a cabin in the woods. There are no footprints leading to or from the cabin.",
+        "full_story": "The cabin is an airplane cabin. The man died in a plane crash in a remote forest area.",
+        "key_facts": [
+            "The cabin is from an airplane",
+            "The man died in a plane crash",
+            "No footprints because the cabin fell from the sky"
+        ]
+    },
+    {
+        "title": "The Restaurant",
+        "category": "classic",
+        "difficulty": "easy",
+        "surface_story": "A man walks into a restaurant, orders albatross soup, takes one bite, then goes outside and kills himself. Why?",
+        "full_story": "The man was once stranded on a desert island with his wife and another man. His wife died, and the other man told him they were eating albatross to survive, but it was actually his wife's body. When he tasted real albatross soup, he realized the truth.",
+        "key_facts": [
+            "The man was previously stranded",
+            "He was tricked into cannibalism",
+            "The soup revealed the deception",
+            "He ate his wife without knowing"
+        ]
+    },
+    {
+        "title": "The Elevator",
+        "category": "logic",
+        "difficulty": "easy",
+        "surface_story": "A man lives on the 20th floor. Every day he takes the elevator down. When returning, he takes the elevator to the 10th floor and walks the rest, except on rainy days when he goes all the way to the 20th floor. Why?",
+        "full_story": "The man is a little person/dwarf. He can only reach the button for the 10th floor. On rainy days, he has an umbrella to push the higher button.",
+        "key_facts": [
+            "The man is very short",
+            "He cannot reach high buttons",
+            "He uses an umbrella on rainy days to reach"
+        ]
+    },
+    {
+        "title": "The Field",
+        "category": "mystery",
+        "difficulty": "medium",
+        "surface_story": "A man is lying dead in a field with an unopened package beside him. There is no one else around for miles. How did he die?",
+        "full_story": "The man's parachute failed to open. The unopened package is his parachute, and he died from the fall.",
+        "key_facts": [
+            "The package is a parachute",
+            "The parachute didn't open",
+            "He died from falling",
+            "He was skydiving"
+        ]
+    }
+]

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Situation X - Puzzle Mystery Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo" id="home-link">
+                <span>Situation X</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Game Selection Screen -->
+        <div id="scenario-selection" class="game-screen">
+            <h2 style="margin-bottom: 1.5rem; color: white; text-align: center; font-size: 2rem; font-weight: 800;">Choose Your Mystery Puzzle 🎯</h2>
+
+            <!-- Language Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="english">🇬🇧 English</button>
+                <button class="tab-btn" data-tab="chinese">🇨🇳 中文</button>
+            </div>
+
+            <!-- English Tab Content -->
+            <div id="english-tab" class="tab-content active">
+                <div class="controls">
+                    <div class="difficulty-filter">
+                        <button class="filter-btn active" data-difficulty="all" data-lang="en">All</button>
+                        <button class="filter-btn" data-difficulty="easy" data-lang="en">Easy</button>
+                        <button class="filter-btn" data-difficulty="medium" data-lang="en">Medium</button>
+                        <button class="filter-btn" data-difficulty="hard" data-lang="en">Hard</button>
+                    </div>
+                    <div class="random-selector">
+                        <select id="random-difficulty-en" class="difficulty-select">
+                            <option value="">Select Difficulty</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                        <button id="random-btn-en" class="random-button">🎲 Random Puzzle</button>
+                        <button id="generate-btn-en" class="generate-button">✨ AI Generate</button>
+                    </div>
+                </div>
+                <div id="scenario-list-en"></div>
+            </div>
+
+            <!-- Chinese Tab Content -->
+            <div id="chinese-tab" class="tab-content">
+                <div class="controls">
+                    <div class="difficulty-filter">
+                        <button class="filter-btn active" data-difficulty="all" data-lang="zh">全部</button>
+                        <button class="filter-btn" data-difficulty="easy" data-lang="zh">简单</button>
+                        <button class="filter-btn" data-difficulty="medium" data-lang="zh">中等</button>
+                        <button class="filter-btn" data-difficulty="hard" data-lang="zh">困难</button>
+                    </div>
+                    <div class="random-selector">
+                        <select id="random-difficulty-zh" class="difficulty-select">
+                            <option value="">选择难度</option>
+                            <option value="easy">简单</option>
+                            <option value="medium">中等</option>
+                            <option value="hard">困难</option>
+                        </select>
+                        <button id="random-btn-zh" class="random-button">🎲 随机谜题</button>
+                        <button id="generate-btn-zh" class="generate-button">✨ AI生成</button>
+                    </div>
+                </div>
+                <div id="scenario-list-zh"></div>
+            </div>
+        </div>
+
+        <!-- Game Playing Screen -->
+        <div id="game-play" class="game-screen hidden">
+            <div class="game-header">
+                <button id="back-to-home" class="back-button">← Back</button>
+                <div></div>
+            </div>
+
+            <div class="game-layout">
+                <!-- Left Sidebar - Stats -->
+                <div class="game-sidebar">
+                    <div class="sidebar-image">🐢</div>
+                    <div class="sidebar-stats">
+                        <h3>Progress</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Questions asked</span>
+                            <span class="stat-value" id="question-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Hints used</span>
+                            <span class="stat-value" id="hint-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Time elapsed</span>
+                            <span class="stat-value" id="game-timer">0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - Game Area -->
+                <div class="game-content">
+                    <div class="scenario-display">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h2 id="scenario-title" style="margin: 0;"></h2>
+                            <button id="tts-toggle" class="tts-button" title="Read story aloud">
+                                <span id="tts-icon">🔊</span>
+                            </button>
+                        </div>
+                        <p id="scenario-story"></p>
+                    </div>
+
+                    <!-- Mode Switcher and Input Area -->
+                    <div class="interaction-area">
+                        <!-- Mode Switcher -->
+                        <div class="mode-switcher">
+                            <button class="mode-btn active" data-mode="text">
+                                <span class="mode-icon">⌨️</span>
+                                <span class="mode-label">Text Mode</span>
+                            </button>
+                            <button class="mode-btn" data-mode="voice">
+                                <span class="mode-icon">🎤</span>
+                                <span class="mode-label">Voice Mode</span>
+                            </button>
+                        </div>
+
+                        <!-- Text Input Section -->
+                        <div class="input-section text-mode active">
+                            <div class="text-input-container">
+                                <input type="text" id="question-input"
+                                       placeholder="Type a yes/no question..."
+                                       maxlength="200">
+                                <button id="ask-button" class="ask-btn">Ask</button>
+                            </div>
+                        </div>
+
+                        <!-- Voice Input Section -->
+                        <div class="input-section voice-mode">
+                            <div class="voice-input-container">
+                                <button id="voice-talk-button" class="voice-talk-button">
+                                    <span id="voice-talk-icon">🎤</span>
+                                    <span id="voice-talk-text">Hold to Speak</span>
+                                </button>
+                                <p class="voice-hint">Press and hold to ask a question</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="history-area">
+                        <h3>Conversation History</h3>
+                        <div id="question-history"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="hint-button">💡 Hint</button>
+                        <button id="reveal-button">🔍 Reveal Answer</button>
+                        <button id="solve-button">✅ Submit Solution</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution Modal -->
+        <div id="solution-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Submit Your Answer</h2>
+                <textarea id="solution-input"
+                          placeholder="What really happened? Explain your solution..."
+                          rows="5"></textarea>
+                <div class="modal-buttons">
+                    <button id="submit-solution">Submit</button>
+                    <button id="cancel-solution">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="result-title"></h2>
+                <p id="result-feedback"></p>
+
+                <!-- Performance Rating Display -->
+                <div id="performance-display" class="hidden">
+                    <div class="performance-card">
+                        <div class="performance-rating" id="performance-rating">S</div>
+                        <div class="performance-description" id="performance-description">Perfect! Master Detective</div>
+                    </div>
+                </div>
+
+                <!-- Game Stats -->
+                <div id="game-stats" class="hidden">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Questions</div>
+                            <div class="stat-number" id="stats-questions">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Hints</div>
+                            <div class="stat-number" id="stats-hints">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Time</div>
+                            <div class="stat-number" id="stats-time">0m</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actual Solution -->
+                <div id="actual-solution" class="hidden">
+                    <h3>The Real Story:</h3>
+                    <p id="solution-text"></p>
+                </div>
+
+                <!-- User Rating System -->
+                <div id="rating-section" class="hidden">
+                    <h3>Rate This Puzzle</h3>
+                    <div class="star-rating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <p id="rating-thanks" class="hidden">Thanks for rating!</p>
+                </div>
+
+                <button id="play-again">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='voice_simple.js') }}"></script>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
